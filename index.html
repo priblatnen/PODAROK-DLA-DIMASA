@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎁  СЕКРЕТНЫЙ ПОДАРОК СТРИМЕРУ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #1a1a2e;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+            padding: 20px;
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(255,0,0,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255,215,0,0.1) 0%, transparent 50%);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #ff4444;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0 0 20px rgba(255,0,0,0.8);
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .subtitle {
+            color: #ffd700;
+            font-weight: bold;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+
+        /* ПОДАРОК */
+        .gift-container {
+            position: relative;
+            width: 320px;
+            height: 380px;
+            margin: 0 auto 30px;
+            cursor: pointer;
+        }
+
+        .box-bottom {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 220px;
+            height: 150px;
+            background: linear-gradient(180deg, #c0392b, #8b0000);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6), 0 0 15px rgba(255,0,0,0.3);
+            z-index: 2;
+            transition: transform 0.5s ease;
+        }
+
+        .ribbon-vertical {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 32px;
+            height: 150px;
+            background: linear-gradient(180deg, #f1c40f, #d4a017);
+            border-radius: 4px;
+            z-index: 4;
+            box-shadow: 0 0 12px rgba(241,196,15,0.6);
+        }
+
+        .ribbon-horizontal {
+            position: absolute;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 220px;
+            height: 22px;
+            background: linear-gradient(180deg, #f1c40f, #d4a017);
+            border-radius: 4px;
+            z-index: 4;
+            box-shadow: 0 0 12px rgba(241,196,15,0.6);
+        }
+
+        .lid {
+            position: absolute;
+            bottom: 170px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 240px;
+            height: 55px;
+            background: linear-gradient(180deg, #e74c3c, #c0392b);
+            border-radius: 14px 14px 6px 6px;
+            z-index: 5;
+            transform-origin: bottom center;
+            transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.5);
+        }
+
+        .bow {
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 55px;
+            height: 40px;
+            background: radial-gradient(circle, #f1c40f, #e67e22);
+            border-radius: 50%;
+            z-index: 6;
+            box-shadow: 0 0 20px rgba(241,196,15,0.9);
+        }
+        .bow::before,
+        .bow::after {
+            content: "";
+            position: absolute;
+            top: 8px;
+            width: 40px;
+            height: 28px;
+            background: radial-gradient(circle, #f39c12, #d68910);
+            border-radius: 50%;
+        }
+        .bow::before { left: -30px; transform: rotate(-35deg); }
+13:44
+.bow::after { right: -30px; transform: rotate(35deg); }
+
+        /* ФОТО ВНУТРИ */
+        .photo-inside {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px) scale(0.3);
+            width: 180px;
+            height: 120px;
+            background: #000;
+            border-radius: 8px;
+            overflow: hidden;
+            opacity: 0;
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s;
+            z-index: 1;
+            box-shadow: 0 0 30px rgba(255,0,0,0.7);
+            border: 3px solid #f1c40f;
+        }
+
+        .photo-inside img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* ОТКРЫТО */
+        .gift-container.opened .lid {
+            transform: translateX(-50%) rotateX(140deg);
+        }
+        .gift-container.opened .box-bottom {
+            transform: translateX(-50%) translateY(25px);
+        }
+        .gift-container.opened .ribbon-vertical { bottom: 45px; }
+        .gift-container.opened .ribbon-horizontal { bottom: 105px; }
+        .gift-container.opened .photo-inside {
+            transform: translateX(-50%) translateY(-160px) scale(1);
+            opacity: 1;
+            z-index: 10;
+            box-shadow: 0 0 40px rgba(255,0,0,0.9), 0 0 80px rgba(255,215,0,0.5);
+            animation: glowPhoto 1.5s infinite alternate;
+        }
+
+        @keyframes glowPhoto {
+            0% { box-shadow: 0 0 30px rgba(255,0,0,0.7), 0 0 60px rgba(255,215,0,0.4); }
+            100% { box-shadow: 0 0 50px rgba(255,0,0,1), 0 0 100px rgba(255,215,0,0.8); }
+        }
+
+        /* КНОПКИ */
+        .buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 10px;
+            position: relative;
+            z-index: 100;
+        }
+
+        .btn {
+            padding: 14px 35px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #fff;
+            position: relative;
+            z-index: 101;
+            pointer-events: auto;
+        }
+
+        .btn-open {
+            background: #c0392b;
+            box-shadow: 0 0 20px rgba(255,0,0,0.5);
+        }
+        .btn-open:hover {
+            background: #e74c3c;
+            box-shadow: 0 0 35px rgba(255,0,0,0.9);
+            transform: scale(1.05);
+        }
+
+        .btn-close {
+            background: #444;
+            box-shadow: 0 0 10px rgba(255,255,255,0.1);
+        }
+        .btn-close:hover {
+            background: #666;
+            transform: scale(1.05);
+        }
+
+        .footer {
+            margin-top: 20px;
+            color: #666;
+            font-size: 0.8rem;
+        }
+
+        /* Конфетти */
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+            font-size: 2rem;
+            animation: fall linear forwards;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <h1>🎁  СЕКРЕТНЫЙ ПОДАРОК 🎁 </h1>
+    <p class="subtitle">⚠️  Только для проверенных лиц! Открывай на свой страх и риск.</p>
+
+    <!-- ПОДАРОК -->
+    <div class="gift-container" id="giftContainer">
+        <div class="lid"></div>
+        <div class="bow"></div>
+        <div class="ribbon-vertical"></div>
+        <div class="ribbon-horizontal"></div>
+        <div class="box-bottom"></div>
+        <div class="photo-inside">
+            <img id="giftImage"
+13:44
+src="https://avatars.mds.yandex.net/i?id=ef3712cdc6928349bafb6ecabb18416ca146722a-5233182-images-thumbs&n=13" 
+                 alt="Фото"
+                 onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22200%22%3E%3Crect width=%22300%22 height=%22200%22 fill=%22%23000%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 fill=%22red%22 font-size=%2220%22 text-anchor=%22middle%22%3EФОТО%3C/text%3E%3C/svg%3E';">
+        </div>
+    </div>
+
+    <!-- КНОПКИ -->
+    <div class="buttons">
+        <button class="btn btn-open" id="btnOpen">🔓 Открыть подарок</button>
+        <button class="btn btn-close" id="btnClose">🔒 Закрыть подарок</button>
+    </div>
+
+    <div class="footer">© 2026 • Стримерский эксклюзив • Для друга</div>
+
+    <script>
+        (function() {
+            const container = document.getElementById('giftContainer');
+            const btnOpen = document.getElementById('btnOpen');
+            const btnClose = document.getElementById('btnClose');
+            const giftImage = document.getElementById('giftImage');
+
+            // Все фото по порядку
+            const photos = [
+                'https://avatars.mds.yandex.net/i?id=ef3712cdc6928349bafb6ecabb18416ca146722a-5233182-images-thumbs&n=13',
+                'https://n1s1.hsmedia.ru/99/b8/ca/99b8ca1964006bdeabd4a648df6fc211/600x600_21_e3ec3a0939d09cad27aa4e47be698892@600x594_0xqraMoYlz_2415324504531726601.jpg.webp',
+                'https://i.pinimg.com/736x/65/df/8c/65df8c0b9c6e6bf877881207ac3293da.jpg',
+                'https://i.pinimg.com/474x/25/b5/89/25b589a498d58c96718f5acce5f8fdf0.jpg?nii=t',
+                'https://avatars.mds.yandex.net/i?id=e54dcd1bff56c04c1c973d150c3ca047_l-5254476-images-thumbs&n=13'
+            ];
+
+            let currentIndex = 0;
+
+            // Кнопка Открыть
+            btnOpen.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                giftImage.src = photos[currentIndex];
+                container.classList.add('opened');
+                spawnConfetti();
+            });
+
+            // Кнопка Закрыть
+            btnClose.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                container.classList.remove('opened');
+                currentIndex = (currentIndex + 1) % photos.length;
+            });
+
+            // Клик по подарку
+            container.addEventListener('click', function() {
+                if (container.classList.contains('opened')) {
+                    container.classList.remove('opened');
+                    currentIndex = (currentIndex + 1) % photos.length;
+                } else {
+                    giftImage.src = photos[currentIndex];
+                    container.classList.add('opened');
+                    spawnConfetti();
+                }
+            });
+
+            // Конфетти
+            function spawnConfetti() {
+                const emojis = ['🎉 ', '🎊 ', '✨', '💥 ', '🔥 ', '⚠️ ', '🚨 ', '💀 ', '🔞 '];
+                for (let i = 0; i < 30; i++) {
+                    setTimeout(() => {
+                        const confetti = document.createElement('div');
+                        confetti.className = 'confetti';
+                        confetti.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                        confetti.style.left = Math.random() * 100 + '%';
+                        confetti.style.top = -(Math.random() * 100) + 'px';
+                        confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                        document.body.appendChild(confetti);
+                        setTimeout(() => confetti.remove(), 3000);
+                    }, i * 20);
+                }
+            }
+        })();
+    </script>
+</body>
+</html>
+
